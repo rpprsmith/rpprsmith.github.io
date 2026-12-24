@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="article-wrap">
+  <a class="back-link" href="{{ '/' | relative_url }}#latest">← Back to all articles</a>
+  <header class="article-header">
+    <p class="eyebrow">{{ page.category | default: "REAL ESTATE NOTES" }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="article-meta">By Paula Smith · {{ page.date | date: "%B %-d, %Y" }}</p>
+    {% if page.image %}<img class="article-image" src="{{ page.image }}" alt="{{ page.image_alt | default: page.title }}">{% else %}<div class="article-art"></div>{% endif %}
+  </header>
+  <div class="article-content">{{ content }}</div>
+  <div class="article-end"><span>—</span><p>Thanks for reading. Follow along for more notes on real estate, home, and local living.</p><a href="https://www.facebook.com/profile.php?id=61577045552830" target="_blank" rel="noopener">Connect with Paula on Facebook ↗</a></div>
+</article>

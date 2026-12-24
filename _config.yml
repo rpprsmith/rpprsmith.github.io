@@ -1,0 +1,10 @@
+title: "Paula Smith | Connecticut Real Estate & Living"
+description: "Thoughtful real estate guidance, home inspiration, and Connecticut shoreline living with Paula Smith."
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: /blog/:title/
+plugins: []
+exclude:
+  - README.md
+  - LICENSE

@@ -1,0 +1,77 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">REAL ESTATE • HOME • LOCAL LIVING</p>
+    <h1>A more thoughtful way to navigate <em>home.</em></h1>
+    <p class="hero-intro">Ideas, practical guidance, and a local perspective for your next chapter in Connecticut.</p>
+    <div class="hero-actions">
+      <a class="button button-dark" href="#latest">Explore the blog</a>
+      <a class="text-link" href="{{ '/about/' | relative_url }}">Meet Paula <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Light-filled modern coastal home">
+    <div class="hero-note"><span class="note-line"></span><span>Find your place.<br>Make it yours.</span></div>
+  </div>
+</section>
+
+<section class="intro-strip">
+  <p>WELCOME</p>
+  <h2>Good decisions start with good information.</h2>
+  <span>Whether you are buying, selling, or simply keeping an eye on the market, this is a place to learn at your own pace.</span>
+</section>
+
+<section class="section" id="latest">
+  <div class="section-heading">
+    <div><p class="eyebrow">FRESH PERSPECTIVES</p><h2>From the blog</h2></div>
+    <span class="section-side-note">Ideas for wherever home takes you.</span>
+  </div>
+  <div class="post-grid">
+    {% for post in site.posts limit:6 %}
+      <article class="post-card">
+        <a class="post-card-link" href="{{ post.url | relative_url }}">
+          <div class="post-art post-art-{{ forloop.index | modulo: 3 }}"><span>{{ post.category | default: "REAL ESTATE NOTES" }}</span></div>
+          <div class="post-card-body">
+            <p class="post-meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.reading_time %} · {{ post.reading_time }} min read{% endif %}</p>
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.excerpt | strip_html | truncate: 145 }}</p>
+            <span class="read-link">Read article <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+  {% if site.posts.size == 0 %}
+    <p class="empty-state">Your first article will appear here as soon as you add a post to the <code>_posts</code> folder.</p>
+  {% endif %}
+</section>
+
+<section class="feature-band">
+  <div><p class="eyebrow">A LOCAL POINT OF VIEW</p><h2>More than a house.<br><em>A sense of place.</em></h2></div>
+  <p>Explore ideas for preparing a home, navigating a move, and enjoying the communities and everyday moments that make a place feel like yours.</p>
+  <a class="button button-light" href="{{ '/local-living/' | relative_url }}">Explore local living</a>
+</section>
+
+<section class="social-section">
+  <div class="social-copy">
+    <p class="eyebrow">LET'S STAY CONNECTED</p>
+    <h2>A little more from Paula.</h2>
+    <p>Follow along for new posts, helpful reminders, and conversations about homes and local life.</p>
+    <a class="button button-dark" href="https://www.facebook.com/profile.php?id=61577045552830" target="_blank" rel="noopener">Visit Paula on Facebook <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="facebook-panel">
+    <div class="facebook-heading"><span class="fb-mark">f</span><div><strong>Paula Smith</strong><small>Facebook page</small></div></div>
+    <div class="fb-embed-wrap">
+      <iframe
+        title="Paula Smith Facebook page timeline"
+        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61577045552830&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+        width="500" height="520" style="border:none;overflow:hidden"
+        scrolling="no" frameborder="0" allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+      </iframe>
+    </div>
+    <p class="fb-fallback">If the Facebook feed does not load, <a href="https://www.facebook.com/profile.php?id=61577045552830" target="_blank" rel="noopener">open Paula's Facebook page</a>.</p>
+  </div>
+</section>
